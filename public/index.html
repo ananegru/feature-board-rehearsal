@@ -8,12 +8,41 @@
       body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; color: #1f2328; }
       h1 { margin-bottom: 0.25rem; }
       p { color: #59636e; }
+      label { display: block; margin-top: 1rem; }
+      input, textarea, button { font: inherit; }
+      input, textarea { box-sizing: border-box; width: 100%; padding: 0.5rem; }
+      textarea { min-height: 6rem; }
+      button { margin-top: 0.75rem; padding: 0.5rem 1rem; cursor: pointer; }
+      button:disabled { cursor: wait; }
+      article { border-top: 1px solid #d1d9e0; padding: 1rem 0; overflow-wrap: anywhere; }
+      article p { white-space: pre-wrap; }
+      [role="alert"] { color: #b42318; }
     </style>
+    <script type="module" src="/board.js"></script>
   </head>
   <body>
     <main>
       <h1>Feature Board</h1>
-      <p>Tell us what to build next. Ideas and voting are coming soon.</p>
+      <p>Tell us what to build next. Post an Idea or upvote an Idea without an account.</p>
+      <p>One Vote per browser per Idea, tracked by an anonymous cookie.
+        This is not a per-person guarantee: clearing the cookie or using another browser permits another Vote.</p>
+      <section aria-labelledby="post-heading">
+        <h2 id="post-heading">Post an Idea</h2>
+        <form id="idea-form">
+          <label for="title">Title (required)</label>
+          <input id="title" name="title" required>
+          <label for="description">Description (optional)</label>
+          <textarea id="description" name="description"></textarea>
+          <button id="post-button" type="submit" disabled>Post Idea</button>
+          <p id="post-error" role="alert" hidden></p>
+        </form>
+      </section>
+      <section aria-labelledby="ideas-heading">
+        <h2 id="ideas-heading">Ideas</h2>
+        <p id="load-state" role="status">Loading Ideas…</p>
+        <p id="load-error" role="alert" hidden></p>
+        <div id="ideas"></div>
+      </section>
     </main>
   </body>
 </html>
