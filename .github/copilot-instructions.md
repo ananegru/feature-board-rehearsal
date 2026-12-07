@@ -32,7 +32,7 @@ Before you open or update a pull request:
 
 ## Conventions
 
-- Read `CONTEXT.md` for domain words (Idea, Vote, Status, Shipped Alert) and use them in code and UI.
+- Read `GLOSSARY.md` for domain words (Idea, Vote, Status, Shipped Alert) and use them in code and UI.
 - Read the ADRs in `docs/adr/` before you change voting, statuses or alerts.
 - Put API routes under `/api`. Return JSON with clear error messages and the right status codes (400, 401, 404).
 - Every new route needs an API test in `tests/api/`. Every new user flow needs a Playwright test in `tests/e2e/`.
